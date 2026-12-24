@@ -2,7 +2,7 @@
   <uses-permission android:name="android.permission.INTERNET"/>
   <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE"/>
   <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED"/>
-  <application android:label="IpDot" android:icon="@drawable/icon" android:theme="@android:style/Theme.Black.NoTitleBar">
+  <application android:label="Мой IP" android:icon="@drawable/icon" android:theme="@android:style/Theme.Black.NoTitleBar">
     <activity android:name=".MainActivity" android:exported="true">
       <intent-filter><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.LAUNCHER"/></intent-filter>
     </activity>

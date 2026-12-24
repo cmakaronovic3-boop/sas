@@ -45,7 +45,7 @@ class IpWidget : AppWidgetProvider() {
             p.pathEffect = DashPathEffect(floatArrayOf(1f, 14f), 0f)
             p.shader = LinearGradient(0f, 0f, 720f, 330f, 0xFF00FFC8.toInt(), 0xFFB04BFF.toInt(), Shader.TileMode.CLAMP)
             cv.drawRoundRect(8f, 8f, 712f, 322f, 40f, 40f, p)
-            Dots.text(cv, status ?: "MY IP  ${i.time}", 36f, 34f, 4f, 640f, 0xFF00FFC8.toInt())
+            Dots.text(cv, status ?: "МОЙ IP  ${i.time}", 36f, 34f, 4f, 640f, 0xFF00FFC8.toInt())
             val parts = if (i.ip.length > 20) i.ip.chunked(20) else listOf(i.ip)
             parts.forEachIndexed { n, s -> Dots.text(cv, s, 36f, 84f + n * 46, 9f, 650f, Color.WHITE) }
             Dots.text(cv, "${i.city}, ${i.country}", 36f, 182f, 6f, 650f, 0xFFB04BFF.toInt())
@@ -65,12 +65,12 @@ class IpWidget : AppWidgetProvider() {
         val a = intent.action
         // NET не регистрирует заново, иначе получится цикл
         if (a != NET) watch(c)
-        draw(c, "SCANNING...")
+        draw(c, "ПОИСК...")
         val res = goAsync()
         thread {
             try {
                 val ok = Ip.refresh(c)
-                draw(c, if (ok) null else "OFFLINE - TAP")
+                draw(c, if (ok) null else "НЕТ СЕТИ - НАЖМИ")
             } finally { res.finish() }
         }
     }

@@ -22,7 +22,7 @@ object Ip {
     fun refresh(c: Context): Boolean {
         repeat(2) {
             try {
-                val con = URL("https://ipwho.is/").openConnection() as HttpURLConnection
+                val con = URL("https://ipwho.is/?lang=ru").openConnection() as HttpURLConnection
                 con.connectTimeout = 2000; con.readTimeout = 2000; con.useCaches = false
                 val body = con.inputStream.bufferedReader().use { r -> r.readText() }
                 if (JSONObject(body).optBoolean("success")) {

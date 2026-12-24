@@ -45,7 +45,7 @@ class MainActivity : Activity() {
                 val ok = Ip.refresh(context)
                 post {
                     busy = false; info = Ip.cached(context); start = SystemClock.uptimeMillis()
-                    IpWidget.draw(context, if (ok) null else "OFFLINE - TAP")
+                    IpWidget.draw(context, if (ok) null else "НЕТ СЕТИ - НАЖМИ")
                     if (!ok) Toast.makeText(context, "Нет сети", Toast.LENGTH_SHORT).show()
                 }
             }
@@ -84,12 +84,13 @@ class MainActivity : Activity() {
                         else value.take(max(0, shown))
                 v.chunked(24).forEachIndexed { n, s -> Dots.text(c, s, u * 6, y + u * 7 + n * size * 9, size, w * .9f, color) }
             }
-            line(if (busy) "SCANNING..." else "IP ADDRESS", info.ip, h * .48f, u * 1.3f, Color.WHITE)
-            line("CITY", info.city, h * .58f, u * 1.1f, 0xFFB04BFF.toInt())
-            line("REGION / COUNTRY", "${info.region}, ${info.country}", h * .67f, u * .8f, Color.WHITE)
-            line("PROVIDER", info.isp, h * .75f, u * .8f, Color.LTGRAY)
-            line("TIMEZONE", info.tz, h * .83f, u * .8f, Color.LTGRAY)
-            Dots.text(c, "TAP: SCAN   HOLD: COPY   TOP: WIDGET", u * 6, h * .94f, u * .45f, w * .88f, Color.GRAY, false)
+            line(if (busy) "ПОИСК..." else "IP АДРЕС", info.ip, h * .48f, u * 1.3f, Color.WHITE)
+            line("ГОРОД", info.city, h * .58f, u * 1.1f, 0xFFB04BFF.toInt())
+            line("РЕГИОН / СТРАНА", "${info.region}, ${info.country}", h * .67f, u * .8f, Color.WHITE)
+            line("ПРОВАЙДЕР", info.isp, h * .75f, u * .8f, Color.LTGRAY)
+            line("ЧАСОВОЙ ПОЯС", info.tz, h * .83f, u * .8f, Color.LTGRAY)
+            Dots.text(c, "НАЖАТЬ: ОБНОВИТЬ  ДЕРЖАТЬ: КОПИЯ", u * 6, h * .93f, u * .45f, w * .88f, Color.GRAY, false)
+            Dots.text(c, "НАЖАТЬ ВВЕРХУ: ВИДЖЕТ", u * 6, h * .96f, u * .45f, w * .88f, Color.GRAY, false)
             postInvalidateDelayed(33)
         }
 
